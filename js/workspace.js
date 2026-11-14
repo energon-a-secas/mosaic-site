@@ -54,6 +54,8 @@ export function wireWorkspace({ edit, repaint, moveSelected }) {
     button.innerHTML = layoutIcon(layout, 3, 6, '3:2') + `<span>${layout[0].toUpperCase() + layout.slice(1)}</span>`;
     layouts.append(button);
   }
+  // Counted from LAYOUTS, so adding a layout cannot leave a stale number behind.
+  document.querySelector('[data-layout-count]').textContent = `${LAYOUTS.length} styles`;
   document.querySelectorAll('[data-panel-target]').forEach((button) => {
     button.addEventListener('click', () => openPanel(button.dataset.panelTarget, {
       focus: button.closest('.workspace-toolbar') !== null,
@@ -116,10 +118,11 @@ export function syncWorkspace() {
   const photo = selectedPhoto(), caption = selectedOverlayObj();
   const selected = !!photo || !!caption;
   document.querySelector('#selectionActions').hidden = !selected;
-  document.querySelector('#stageHint').hidden = selected;
+  // An empty stage already says what to do, so the hint waits for photos to act on.
+  document.querySelector('#stageHint').hidden = selected || !count;
   document.querySelector('#stageHint').textContent = count
     ? 'Drag a photo to reframe. Pinch or scroll to zoom.'
-    : 'Pick your photos. Find your layout. Make it yours.';
+    : '';
   document.querySelector('#photoOrder').hidden = !photo;
   document.querySelector('#selectionName').textContent = caption ? 'Caption selected' : photo?.name || '';
   document.querySelector('[data-act="editselected"]').textContent = caption ? 'Edit text' : 'Adjust photo';

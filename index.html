@@ -114,7 +114,7 @@
     <input type="file" id="file" accept="image/*" multiple hidden>
     <input type="file" id="replacementFile" accept="image/*" hidden>
     <div class="workspace-toolbar">
-      <div class="workspace-title"><h2>Your collage</h2><span class="privacy-note"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Only on your device</span></div>
+      <div class="workspace-title"><h2>Your collage</h2></div>
       <div class="workspace-actions">
         <div class="history-actions" role="group" aria-label="Edit history">
           <button type="button" class="icon-button" data-act="undo" aria-label="Undo" title="Undo (Ctrl or ⌘ Z)" disabled><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4-5 5 5 5M3 9h11a6 6 0 0 1 0 12"/></svg></button>
@@ -129,7 +129,7 @@
       <aside class="rail" id="rail" aria-label="Collage settings">
         <nav class="desktop-tools" aria-label="Collage tools"><button type="button" data-panel-target="layout" aria-controls="panel-layout" aria-pressed="true"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/></svg><span>Layout</span></button><button type="button" data-panel-target="style" aria-controls="panel-style" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" stroke="none"/></svg><span>Style</span></button><button type="button" data-panel-target="photos" aria-controls="side" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg><span>Photos</span></button><button type="button" data-panel-target="text" aria-controls="panel-text" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6V4h16v2M12 4v16M8 20h8"/></svg><span>Text</span></button><button type="button" data-panel-target="export" aria-controls="panel-export" aria-pressed="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"/></svg><span>Export</span></button></nav>
         <section class="tool-section" id="panel-layout" data-tool-panel="layout" aria-labelledby="layout-heading">
-          <div class="panel-heading"><h2 id="layout-heading">Make it fit</h2><p>Pick a starting point. Change it anytime.</p></div>
+          <div class="panel-heading"><h2 id="layout-heading">Make it fit</h2></div>
           <div class="template-grid" data-templates role="group" aria-label="Canvas presets"></div>
           <div class="control-pair">
             <div><label class="lab" for="ratio">Canvas shape</label>
@@ -143,14 +143,14 @@
               <input id="cols" type="range" min="1" max="8" step="1" data-param="cols">
             </div>
           </div>
-          <details class="disclosure"><summary>More layouts <span>10 styles</span></summary>
+          <details class="disclosure"><summary>More layouts <span data-layout-count></span></summary>
             <div class="layout-grid" data-layout-options role="group" aria-label="Layout style"></div>
           </details>
           <button type="button" class="btn btn--secondary btn--block" data-act="shuffle">Shuffle photos</button>
           <p class="hint">Your photos and edits stay with you in every layout.</p>
         </section>
         <section class="tool-section" id="panel-style" data-tool-panel="style" aria-labelledby="style-heading" hidden>
-          <div class="panel-heading"><h2 id="style-heading">Set the mood</h2><p>A finishing touch for your photos.</p></div>
+          <div class="panel-heading"><h2 id="style-heading">Set the mood</h2></div>
           <div class="style-grid" data-styles role="group" aria-label="Canvas styles"></div>
           <label class="lab" for="gap">Space between photos <b data-echo="gap"></b></label>
           <input id="gap" type="range" min="0" max="48" step="1" data-param="gap">
@@ -173,7 +173,7 @@
           <button type="button" class="btn btn--secondary btn--block" data-act="allbw">All black &amp; white</button>
         </section>
         <section class="tool-section" id="panel-text" data-tool-panel="text" aria-labelledby="text-heading" hidden>
-          <div class="panel-heading"><h2 id="text-heading">Say a little more</h2><p>Add a caption, a label, or the punchline.</p></div>
+          <div class="panel-heading"><h2 id="text-heading">Say a little more</h2></div>
           <div class="chips"><button type="button" class="chip chip--primary" data-act="addtext">Add text</button><button type="button" class="chip" data-act="addbubble">Speech bubble</button></div>
           <details class="disclosure"><summary>Caption templates</summary><div class="chips" data-presets></div></details>
           <div class="caption-list" id="captionList" aria-label="Your captions"></div>
@@ -206,7 +206,7 @@
 
         </section>
         <section class="tool-section" id="panel-export" data-tool-panel="export" aria-labelledby="export-heading" hidden>
-          <div class="panel-heading"><h2 id="export-heading">Ready to share</h2><p>Your collage, without a watermark.</p></div>
+          <div class="panel-heading"><h2 id="export-heading">Ready to share</h2></div>
           <fieldset class="export-options"><legend>File type</legend><div class="segmented">
             <button type="button" class="chip is-on" data-fmt="png" aria-pressed="true">PNG <small>Best quality</small></button>
             <button type="button" class="chip" data-fmt="jpeg" aria-pressed="false">JPEG <small>Smaller file</small></button>
@@ -232,7 +232,7 @@
           </div>
         </div>
         <div class="stage-bottom">
-          <p class="stage-hint" id="stageHint">Pick your photos. Find your layout. Make it yours.</p>
+          <p class="stage-hint" id="stageHint" hidden></p>
           <div class="selection-actions" id="selectionActions" hidden>
             <span id="selectionName"></span>
             <button type="button" class="icon-button" data-photo-move="-1" aria-label="Move photo earlier"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
@@ -242,7 +242,7 @@
         </div>
       </div>
       <aside class="side" id="side" aria-label="Photos and editing">
-        <div class="panel-heading"><div class="side-title"><h2>Your photos</h2><span class="count" id="count">0 photos</span></div><p>Tap a photo to select and adjust it.</p></div>
+        <div class="panel-heading"><div class="side-title"><h2>Your photos</h2><span class="count" id="count">0 photos</span></div></div>
         <button type="button" class="btn btn--secondary btn--block" data-act="add"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add photos</button>
         <p class="photos-empty" id="photosEmpty">A favorite moment, a before &amp; after, a weekend away. Add photos to get started.</p>
         <ul id="strip" class="strip" aria-label="Your photos"></ul>
