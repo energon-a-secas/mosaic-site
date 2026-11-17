@@ -40,6 +40,7 @@
        pages and builds the meta bar + back-to-top. See packages/neorgon-ui/footer/README.md.
        Optional stamps: <meta name="neo-repo"|"neo-version"|"neo-updated"> -->
   <meta name="neo-repo" content="energon-a-secas/mosaic-site">
+  <meta name="neo-category" content="studio">
   <link rel="stylesheet" href="css/neorgon-footer.css">
   <script defer src="js/neorgon-footer.js"></script>
   <script type="application/ld+json">
@@ -403,6 +404,19 @@
 
   <footer class="neo-footer" data-footer-mode="minimal">
     Made for your moments. No uploads, no accounts, no watermarks.
+    <!-- neo-fleet:more -->
+    <nav class="neo-more" aria-label="More in Studio" data-category="studio" data-label-en="Studio" data-label-es="Estudio">
+      <span class="neo-more__label" aria-hidden="true"><svg class="neo-more__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21.5 6.5 12.5 9 5h6l2.5 7.5z"/><path d="M12 21.5v-7"/><circle cx="12" cy="12.5" r="1.8"/><path d="M9 5V2.5h6V5"/></svg><span class="neo-more__title">More in Studio</span></span>
+      <ul class="neo-more__list">
+        <li><a href="https://ogstudio.neorgon.com/">OG Studio</a></li>
+        <li><a href="https://stash.neorgon.com/">Stash</a></li>
+        <li><a href="https://slides.neorgon.com/">Presentation Sage</a></li>
+        <li><a href="https://awesomesites.neorgon.com/">Awesome Sites</a></li>
+        <li><a href="https://callsign.neorgon.com/">Callsign</a></li>
+        <li><a class="neo-more__all" href="https://neorgon.com/studio/">All Studio tools</a></li>
+      </ul>
+    </nav>
+    <!-- /neo-fleet:more -->
   </footer>
 
   <script type="module" src="js/app.js"></script>
