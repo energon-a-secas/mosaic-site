@@ -57,7 +57,8 @@ export function drawStage() {
     W, H, background: state.background, bg2: state.bg2, bgAngle: state.bgAngle,
     borderColor: state.borderColor, params: state.params,
     overlays: state.overlays,
-    selectedId: state.selected,               // preview-only selection ring
+    selectedId: state.selected,                 // preview-only selection ring
+    selectedOverlayId: state.selectedOverlay,   // preview-only caption box
     emptyCells: state.pool.length > 0,        // a bare canvas needs no ghost cell
   });
   refs.empty.hidden = state.pool.length > 0;

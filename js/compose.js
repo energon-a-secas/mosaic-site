@@ -155,6 +155,20 @@ export function compose(ctx, cells, placement, opts) {
   // Second pass, in array order, so z-order is just the array. Same function as
   // the export path, so preview and file cannot disagree (contract 3).
   for (const o of overlays) drawOverlay(ctx, o, W, H);
+  // The selected caption's box: preview-only chrome, like the photo ring above.
+  // Without it a caption could be selected with nothing on the canvas saying so.
+  const picked = opts.selectedOverlayId && overlays.find((o) => o.id === opts.selectedOverlayId);
+  if (picked) {
+    const r = { x: picked.x * W, y: picked.y * H, w: picked.w * W, h: picked.h * H };
+    ctx.save();
+    ctx.translate(r.x + r.w / 2, r.y + r.h / 2);
+    if (picked.rot) ctx.rotate((picked.rot * Math.PI) / 180);
+    ctx.strokeStyle = '#f43f5e';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([7, 5]);
+    ctx.strokeRect(-r.w / 2, -r.h / 2, r.w, r.h);
+    ctx.restore();
+  }
   ctx.restore();
 }
 

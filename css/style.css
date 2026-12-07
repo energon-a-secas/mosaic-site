@@ -71,7 +71,7 @@ button, select, textarea, input { accent-color: var(--accent); }
 .history-actions { gap: 0; margin-right: 8px; }
 .board {
   display: grid; grid-template-columns: 284px minmax(0, 1fr) 280px;
-  grid-template-rows: minmax(0, 1fr); height: calc(100dvh - var(--workspace-top, 132px) - 64px);
+  grid-template-rows: minmax(0, 1fr); height: calc(100dvh - var(--workspace-top, 132px) - var(--workspace-foot, 71px));
   min-height: 500px; gap: 1px; background: var(--b-hairline);
 }
 .rail, .side { min-width: 0; min-height: 0; background: var(--s-panel); overflow-y: auto; overscroll-behavior: contain; }
@@ -161,7 +161,10 @@ textarea { resize: vertical; }
 .segmented { display: flex; gap: 8px; }
 .segmented .chip { flex: 1; flex-direction: column; gap: 3px; padding: 12px; }
 .segmented small { font-size: .6875rem; font-weight: 400; }
-.photo-framing { min-width: 0; margin: 18px 0 0; padding: 0; border: 0; }
+.ins-tabs { margin: 0 0 4px; }
+.ins-tabs .chip { min-height: 40px; padding: 8px; }
+.ins-tabs .chip.is-on { font-weight: 650; }
+.photo-framing { min-width: 0; margin: 14px 0 0; padding: 0; border: 0; }
 .photo-framing legend { margin-bottom: 8px; font-size: .75rem; font-weight: 550; color: var(--t-secondary); }
 .photo-framing .segmented .chip { padding: 10px 8px; }
 .export-dimensions { font-size: .75rem; color: var(--t-secondary); margin: 12px 0 20px; font-variant-numeric: tabular-nums; }
@@ -305,6 +308,29 @@ body.editor-open { overflow: hidden; }
 
 
 /* Keep responsive rules last: the mobile workbench changes structure. */
+/* Desktop: a selected photo turns the photo list into a compact row, so its
+   settings start near the top of the panel. Add and reorder already sit in the
+   toolbar and under the canvas, so the panel drops its copies of them. */
+@media (min-width: 1025px) {
+  .side.has-selection .strip { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0 0; }
+  .side.has-selection .thumb-label { display: none; }
+  .side.has-selection .thumb-x { width: 26px; height: 26px; }
+  .side.has-selection .thumb-x span { width: 20px; height: 20px; font-size: 14px; }
+  .side.has-selection .thumb-cut { top: 3px; left: 3px; }
+  .side.has-selection > .btn[data-act="add"], .side.has-selection .photo-order { display: none; }
+  .side.has-selection .ins { margin-top: 14px; }
+  .template-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .template-button { padding: 7px; }
+  .template-button svg { height: 26px; margin-bottom: 3px; }
+  .template-button strong { font-size: .6875rem; line-height: 1.25; }
+  .template-button small { font-size: .625rem; }
+  .layout-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; }
+  .layout-option { padding: 6px 2px; min-height: 0; }
+  .layout-option svg { width: 40px; height: 27px; }
+  .layout-styles { margin-top: 10px; }
+  #panel-layout .lab { margin-top: 10px; }
+  #panel-layout .panel-heading { margin-bottom: 14px; }
+}
 @media (max-width: 1180px) and (min-width: 1025px) {
   .board { grid-template-columns: 252px minmax(0, 1fr) 224px; }
   .tool-section, .side { padding: 18px 14px; }

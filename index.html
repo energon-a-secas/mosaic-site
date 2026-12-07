@@ -144,7 +144,7 @@
               <input id="cols" type="range" min="1" max="8" step="1" data-param="cols">
             </div>
           </div>
-          <details class="disclosure"><summary>More layouts <span data-layout-count></span></summary>
+          <details class="disclosure layout-styles" open><summary>Layout style <span data-layout-count></span></summary>
             <div class="layout-grid" data-layout-options role="group" aria-label="Layout style"></div>
           </details>
           <button type="button" class="btn btn--secondary btn--block" data-act="shuffle">Shuffle photos</button>
@@ -254,6 +254,11 @@
             <button type="button" class="chip chip--primary" data-act="editphoto">Open editor</button>
             <button type="button" class="chip" data-act="replace">Replace photo</button>
           </div>
+          <div class="segmented ins-tabs" role="tablist" aria-label="Photo settings">
+            <button type="button" class="chip is-on" role="tab" id="insTabFrame" data-ins-tab="frame" aria-selected="true" aria-controls="insFrame">Frame</button>
+            <button type="button" class="chip" role="tab" id="insTabColour" data-ins-tab="colour" aria-selected="false" aria-controls="insColour" tabindex="-1">Colour</button>
+          </div>
+          <div class="ins-pane" id="insFrame" role="tabpanel" aria-labelledby="insTabFrame" data-ins-pane="frame">
           <fieldset class="photo-framing">
             <legend>Framing</legend>
             <div class="segmented">
@@ -281,7 +286,10 @@
             <button type="button" class="chip" data-act="hero" title="Make this a 2x2 block (H)">Make featured photo</button>
           </div>
 
-          <details class="disclosure"><summary>Colour adjustments</summary>
+          </div>
+          <div class="ins-pane" id="insColour" role="tabpanel" aria-labelledby="insTabColour" data-ins-pane="colour" hidden>
+          <label class="lab">Filter</label>
+          <div class="chips" data-filters></div>
           <label class="lab" for="bright">Brightness <b data-echo="bright"></b></label>
           <input id="bright" type="range" min="40" max="180" step="1" data-adj="bright">
           <label class="lab" for="contrast">Contrast <b data-echo="contrast"></b></label>
@@ -291,9 +299,7 @@
           <label class="lab" for="temp">Warmth <b data-echo="temp"></b></label>
           <input id="temp" type="range" min="-100" max="100" step="1" data-adj="temp">
 
-          <label class="lab">Filter</label>
-          <div class="chips" data-filters></div>
-          </details>
+          </div>
         </div>
 
         <details class="disclosure photo-extras"><summary>More options</summary>

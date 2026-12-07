@@ -4,6 +4,7 @@ import { TEMPLATES, applyTemplate, matchesTemplate } from './templates.js';
 import { STYLES } from './presets.js';
 
 let activePanel = 'layout';
+let lastCaption = null;
 const mobile = matchMedia('(max-width: 1024px)');
 
 /** Small previews use the actual layout geometry. No image assets to download. */
@@ -82,6 +83,30 @@ export function wireWorkspace({ edit, repaint, moveSelected }) {
     repaint();
     document.querySelector('#otext').focus();
   });
+  // The photo inspector is two tabs, so framing and colour never stack into one
+  // long scroll. Arrow keys move between tabs, as the ARIA tabs pattern expects.
+  const insTabs = [...document.querySelectorAll('[data-ins-tab]')];
+  const showInsTab = (tab, focus = false) => {
+    for (const button of insTabs) {
+      const on = button === tab;
+      button.classList.toggle('is-on', on);
+      button.setAttribute('aria-selected', String(on));
+      button.tabIndex = on ? 0 : -1;
+    }
+    document.querySelectorAll('[data-ins-pane]').forEach((pane) => {
+      pane.hidden = pane.dataset.insPane !== tab.dataset.insTab;
+    });
+    if (focus) tab.focus();
+  };
+  insTabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => showInsTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      const step = event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      event.preventDefault();
+      showInsTab(insTabs[(i + step + insTabs.length) % insTabs.length], true);
+    });
+  });
   mobile.addEventListener('change', () => openPanel(activePanel));
   // Real chrome heights account for wrapping, device safe areas, and larger
   // text. Fixed pixel guesses put the final controls under the mobile bar.
@@ -89,12 +114,16 @@ export function wireWorkspace({ edit, repaint, moveSelected }) {
   const toolbar = document.querySelector('.workspace-toolbar');
   const header = document.querySelector('.header-bar');
   const navigation = document.querySelector('.mobile-tools');
+  const footer = document.querySelector('.neo-footer');
   const measureChrome = () => {
+    // The footer is measured, not guessed: a fixed 64px left the page 6px too
+    // tall on desktop, so the whole window scrolled under the workbench.
+    if (footer) main.style.setProperty('--workspace-foot', `${footer.getBoundingClientRect().height}px`);
     main.style.setProperty('--workspace-top', `${header.getBoundingClientRect().height + toolbar.getBoundingClientRect().height}px`);
     main.style.setProperty('--workspace-nav-height', `${navigation.getBoundingClientRect().height}px`);
   };
   const chromeSize = new ResizeObserver(measureChrome);
-  [header, toolbar, navigation].forEach((element) => chromeSize.observe(element));
+  [header, toolbar, navigation, footer].filter(Boolean).forEach((element) => chromeSize.observe(element));
   measureChrome();
   openPanel(activePanel);
 }
@@ -117,6 +146,13 @@ export function syncWorkspace() {
   document.querySelector('#photosEmpty').hidden = !!count;
   const photo = selectedPhoto(), caption = selectedOverlayObj();
   const selected = !!photo || !!caption;
+  // On desktop a selected photo compacts the photo list so its settings sit
+  // near the top of the panel instead of below every thumbnail.
+  document.querySelector('#side').classList.toggle('has-selection', !!photo);
+  // Selecting a caption on the canvas shows its settings: on desktop the Text
+  // panel is beside the canvas, so there is no reason to make anyone look for it.
+  if (caption && caption.id !== lastCaption && !mobile.matches && activePanel !== 'text') openPanel('text');
+  lastCaption = caption?.id || null;
   document.querySelector('#selectionActions').hidden = !selected;
   // An empty stage already says what to do, so the hint waits for photos to act on.
   document.querySelector('#stageHint').hidden = selected || !count;
